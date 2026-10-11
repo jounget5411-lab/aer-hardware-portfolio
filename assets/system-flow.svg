@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="445" viewBox="0 0 1280 445" role="img" aria-labelledby="title desc">
+  <title id="title">2-D AER: Hier16과 Tile 데이터 경로</title>
+  <desc id="desc">좌표 입력을 Hier16의 atomic FIFO, bank router, ping-pong leaf memory, tree builder, DFS stream으로 처리하고 독립 decoder로 검증한다. 비교 구조 Tile은 pixel pending, stripe buffer, SINGLE 또는 MASK packet으로 처리한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#52647c"/></marker>
+    <style>
+      text{font-family:'Segoe UI','Malgun Gothic',Arial,sans-serif;fill:#25364d}
+      .title{font-size:19px;font-weight:700}.body{font-size:14px}.small{font-size:13px;fill:#607089}.label{font-size:16px;font-weight:700}
+      .line{fill:none;stroke:#52647c;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="445" rx="12" fill="#f7f9fc"/>
+  <text x="28" y="32" class="title">좌표 하나씩 보내기에서, 공유하는 공간 정보 보내기로</text>
+  <rect x="210" y="58" width="1035" height="170" rx="12" fill="#eaf1f9"/>
+  <text x="232" y="84" class="label">Hier16 · 계층 비트맵</text>
+  <rect x="28" y="160" width="145" height="100" rx="9" fill="white" stroke="#bdcadb"/>
+  <text x="100" y="190" text-anchor="middle" class="title">픽셀 좌표</text>
+  <text x="100" y="216" text-anchor="middle" class="body">x, y + EOW</text>
+  <text x="100" y="240" text-anchor="middle" class="small">window occupancy</text>
+  <path d="M173 190H190V150H231" class="line"/>
+  <path d="M173 232H190V319H231" class="line"/>
+  <rect x="232" y="112" width="150" height="84" rx="8" fill="white" stroke="#b5c7dd"/>
+  <text x="307" y="142" text-anchor="middle" class="title">Batch FIFO</text>
+  <text x="307" y="168" text-anchor="middle" class="body">atomic input beat</text>
+  <rect x="413" y="112" width="174" height="84" rx="8" fill="white" stroke="#b5c7dd"/>
+  <text x="500" y="142" text-anchor="middle" class="title">16-bank router</text>
+  <text x="500" y="168" text-anchor="middle" class="body">OR merge / serialize</text>
+  <rect x="618" y="112" width="185" height="84" rx="8" fill="white" stroke="#b5c7dd"/>
+  <text x="710" y="139" text-anchor="middle" class="title">Ping-pong leaf</text>
+  <text x="710" y="164" text-anchor="middle" class="body">occupancy + dirty map</text>
+  <text x="710" y="185" text-anchor="middle" class="small">EOW → frozen window</text>
+  <rect x="834" y="112" width="174" height="84" rx="8" fill="white" stroke="#b5c7dd"/>
+  <text x="921" y="142" text-anchor="middle" class="title">Tree builder</text>
+  <text x="921" y="168" text-anchor="middle" class="body">sparse bottom-up</text>
+  <rect x="1039" y="112" width="182" height="84" rx="8" fill="white" stroke="#b5c7dd"/>
+  <text x="1130" y="142" text-anchor="middle" class="title">DFS encoder</text>
+  <text x="1130" y="168" text-anchor="middle" class="body">16-bit node stream</text>
+  <path d="M382 154H410" class="line"/>
+  <path d="M587 154H615" class="line"/>
+  <path d="M803 154H831" class="line"/>
+  <path d="M1008 154H1036" class="line"/>
+  <text x="232" y="216" class="small">ready/valid · 최대 16 input lanes · bank 충돌 시 backpressure · 단일 output stream</text>
+  <rect x="210" y="270" width="792" height="113" rx="12" fill="#eef3f0"/>
+  <text x="232" y="294" class="label">Tile · 4×4 공간 묶음</text>
+  <rect x="232" y="306" width="174" height="57" rx="8" fill="white" stroke="#bfd0c5"/>
+  <text x="319" y="331" text-anchor="middle" class="title">Pixel pending</text>
+  <text x="319" y="351" text-anchor="middle" class="body">1-lane capture</text>
+  <rect x="443" y="306" width="174" height="57" rx="8" fill="white" stroke="#bfd0c5"/>
+  <text x="530" y="331" text-anchor="middle" class="title">Stripe buffer</text>
+  <text x="530" y="351" text-anchor="middle" class="body">4개 행 읽기 / 빈 tile skip</text>
+  <rect x="654" y="306" width="320" height="57" rx="8" fill="white" stroke="#bfd0c5"/>
+  <text x="814" y="331" text-anchor="middle" class="title">Tile address + SINGLE / MASK</text>
+  <text x="814" y="351" text-anchor="middle" class="body">native word 32 / 34 / 38 bit</text>
+  <path d="M406 335H440" class="line"/>
+  <path d="M617 335H651" class="line"/>
+  <rect x="1039" y="294" width="182" height="82" rx="8" fill="white" stroke="#b5c7dd"/>
+  <text x="1130" y="323" text-anchor="middle" class="title">Hier16 decoder</text>
+  <text x="1130" y="348" text-anchor="middle" class="body">픽셀 집합 복원·대조</text>
+  <path d="M1130 196V291" class="line"/>
+  <text x="1130" y="253" text-anchor="middle" class="small">metadata + payload</text>
+  <text x="28" y="417" class="small">동일 window의 활성 위치 집합을 비교. 반복 횟수·window 내부 시간 순서·timestamp·polarity는 이 표현에 포함되지 않음.</text>
+</svg>

@@ -1,0 +1,101 @@
+TOOL:	xrun(64)	23.09-s013: Started on Aug 27, 2026 at 23:20:28 KST
+xrun(64): 23.09-s013: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+file: <workspace>
+	package worklib.aer_pkg:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.aer_tx:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.event_latch:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.out_fifo:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.lsb_tree:sv
+		errors: 0, warnings: 0
+	module worklib.rr_arbiter:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.sync_2ff:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.tile_core:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.baseline_core:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.tb_compare:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		aer_pkg
+		tb_compare
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.lsb_tree:sv <0x43e8d66a>
+			streams:   4, words:  3107
+		worklib.rr_arbiter:sv <0x28fa167f>
+			streams:   9, words:  3088
+		worklib.tile_core:sv <0x7b5c7783>
+			streams:  30, words: 24361
+		worklib.lsb_tree:sv <0x4dc029c0>
+			streams:   4, words:  3113
+		worklib.rr_arbiter:sv <0x1289c0ab>
+			streams:  10, words:  3297
+		worklib.event_latch:sv <0x4fc20701>
+			streams:   7, words:  7259
+		worklib.baseline_core:sv <0x311d37b2>
+			streams:  19, words:  8978
+		worklib.tb_compare:sv <0x1cf531df>
+			streams:  29, words: 40777
+		worklib.aer_pkg:sv <0x5f540d0d>
+			streams:   1, words:   460
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                11       6
+		Verilog packages:        1       1
+		Registers:             187     142
+		Scalar wires:           52       -
+		Vectored wires:         53       -
+		Always blocks:          29      16
+		Initial blocks:         13      13
+		Cont. assignments:      20      18
+		Pseudo assignments:     30       -
+		Process Clocks:          6       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_compare:sv
+Loading snapshot worklib.tb_compare:sv .................... Done
+xcelium> source <workspace>
+xcelium> run
+=== RTL 실측 비교 (1024x1024, T=4 W=4, DENSITY_TH=4) ===
+edge_h32 | ev=256 | base w=86 (12.77 b/e, 89 cyc) | tile w=64 (9.50 b/e, 134 cyc) | gain=1.34x
+         cyc: 주입 257 | 전체(주입+배출) base 346 tile 391 | 양쪽완료 391
+edge_v32 | ev=256 | base w=256 (38.00 b/e, 1024 cyc) | tile w=64 (9.50 b/e, 512 cyc) | gain=4.00x
+         cyc: 주입 257 | 전체(주입+배출) base 1281 tile 769 | 양쪽완료 1281
+edge_d32 | ev=256 | base w=256 (38.00 b/e, 1024 cyc) | tile w=64 (9.50 b/e, 512 cyc) | gain=4.00x
+         cyc: 주입 257 | 전체(주입+배출) base 1281 tile 769 | 양쪽완료 1281
+sparse50 | ev=512 | base w=412 (30.58 b/e, 1591 cyc) | tile w=511 (37.93 b/e, 2330 cyc) | gain=0.81x
+         cyc: 주입 513 | 전체(주입+배출) base 2104 tile 2843 | 양쪽완료 2843
+blob16 | ev=16384 | base w=5504 (12.77 b/e, 5888 cyc) | tile w=1024 (2.38 b/e, 2240 cyc) | gain=5.38x
+         cyc: 주입 16385 | 전체(주입+배출) base 22273 tile 18625 | 양쪽완료 22273
+
+=== 총 클럭 (5개 자극 합계) ===
+주입          : 17669
+배출  base    : 9616   tile : 5728
+전체  base    : 27285   tile : 23397
+양쪽완료 합계 : 28069
+
+=== 방향 편차비 (가로/세로/대각 중 최대/최소, 1.00 이 이상적) ===
+baseline: h=86 v=256 d=256 -> 2.98
+tile    : h=64 v=64 d=64 -> 1.00
+RESULT: ALL PASS
+Simulation complete via $finish(1) at time 281085 NS + 0
+<workspace>     $finish;
+xcelium> exit
+TOOL:	xrun(64)	23.09-s013: Exiting on Aug 27, 2026 at 23:20:33 KST  (total: 00:00:05)

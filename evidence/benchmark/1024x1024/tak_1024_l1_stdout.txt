@@ -1,0 +1,117 @@
+TOOL:	xrun(64)	23.09-s013: Started on Aug 27, 2026 at 23:20:33 KST
+xrun(64): 23.09-s013: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+file: <workspace>
+	module worklib.hier16_batch_fifo:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_dfs_decoder:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_dfs_encoder:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_dirty_directory:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_event_router:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_leaf_spatial_bank:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_leaf_store:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_node_backend:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_readout_system:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_sram_1r1w:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_sram_1rw:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_summary_store:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_tree_builder:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.tb_hier16:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hier16
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.hier16_dfs_encoder:sv <0x3b4c2e7c>
+			streams:  45, words: 27126
+		worklib.hier16_node_backend:sv <0x45f6a9c9>
+			streams:  26, words: 12042
+		worklib.hier16_sram_1rw:sv <0x15c1193b>
+			streams:   5, words:  2117
+		worklib.hier16_sram_1rw:sv <0x548cc98f>
+			streams:   5, words:  2067
+		worklib.hier16_sram_1rw:sv <0x0a33ebb1>
+			streams:   5, words:  2083
+		worklib.hier16_sram_1rw:sv <0x4919b390>
+			streams:   5, words:  2083
+		worklib.hier16_tree_builder:sv <0x39dd10bd>
+			streams:  41, words: 41865
+		worklib.hier16_dirty_directory:sv <0x62c16c33>
+			streams:   8, words: 12756
+		worklib.hier16_sram_1r1w:sv <0x092b24d4>
+			streams:   4, words:  1749
+		worklib.hier16_leaf_spatial_bank:sv <0x22f66842>
+			streams:  50, words: 28592
+		worklib.hier16_event_router:sv <0x46b8bd52>
+			streams:  27, words: 102008
+		worklib.hier16_batch_fifo:sv <0x3b242ded>
+			streams:  22, words:  9330
+		worklib.hier16_readout_system:sv <0x1da711e1>
+			streams: 185, words: 72210
+		worklib.tb_hier16:sv <0x4efcb82f>
+			streams:  39, words: 41257
+		worklib.hier16_leaf_store:sv <0x6caef5bf>
+			streams:  22, words: 23868
+		worklib.hier16_summary_store:sv <0x312ae4df>
+			streams:  38, words: 23143
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                  Instances  Unique
+		Modules:                 62      13
+		Registers:             1453     515
+		Scalar wires:           802       -
+		Expanded wires:         528       4
+		Vectored wires:         439       -
+		Always blocks:          202      56
+		Initial blocks:          78      29
+		Cont. assignments:      430     128
+		Pseudo assignments:     449       -
+		Sparse arrays:            2       -
+		Process Clocks:          98       2
+		Simulation timescale:   1ps
+	Writing initial simulation snapshot: worklib.tb_hier16:sv
+Loading snapshot worklib.tb_hier16:sv .................... Done
+xcelium> source <workspace>
+xcelium> run
+=== hier16 (팀원 설계) 실측 — 1024x1024, DEPTH=5, 레인 1/16 사용 ===
+    워드는 16비트다 (내 코어는 32비트). 비교는 bits/event 로만 한다.
+edge_h32 | ev=256 | w=86 (5.38 b/e) | svc=162 cyc | 주입 256 | 전체 422 | build 68 send 87
+edge_v32 | ev=256 | w=86 (5.38 b/e) | svc=162 cyc | 주입 256 | 전체 422 | build 68 send 87
+edge_d32 | ev=256 | w=86 (5.38 b/e) | svc=162 cyc | 주입 256 | 전체 422 | build 68 send 87
+sparse50 | ev=512 | w=1247 (38.97 b/e) | svc=4907 cyc | 주입 512 | 전체 5423 | build 3652 send 1248
+blob16 | ev=16384 | w=1094 (1.07 b/e) | svc=1170 cyc | 주입 16384 | 전체 17558 | build 68 send 1095
+
+=== 합계 (5개 자극, 레인 1) ===
+이벤트 17664 | 워드 2599 (2.35 b/e) | 배출 6563 cyc | 주입 17664 | 전체 24247
+RESULT: ALL PASS
+Simulation complete via $finish(1) at time 447515 NS + 0
+<workspace>     $finish;
+xcelium> exit
+TOOL:	xrun(64)	23.09-s013: Exiting on Aug 27, 2026 at 23:20:33 KST  (total: 00:00:00)

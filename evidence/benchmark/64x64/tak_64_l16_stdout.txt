@@ -1,0 +1,112 @@
+TOOL:	xrun(64)	23.09-s013: Started on Aug 27, 2026 at 23:20:25 KST
+xrun(64): 23.09-s013: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+file: <workspace>
+	module worklib.hier16_batch_fifo:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_dfs_decoder:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_dfs_encoder:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_dirty_directory:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_event_router:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_leaf_spatial_bank:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_leaf_store:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_node_backend:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_readout_system:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_sram_1r1w:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_sram_1rw:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_summary_store:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.hier16_tree_builder:sv
+		errors: 0, warnings: 0
+file: <workspace>
+	module worklib.tb_hier16:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hier16
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.hier16_dfs_encoder:sv <0x1ae54ccc>
+			streams:  45, words: 28774
+		worklib.hier16_node_backend:sv <0x5d779c02>
+			streams:  26, words: 12036
+		worklib.hier16_sram_1rw:sv <0x15c1193b>
+			streams:   5, words:  2117
+		worklib.hier16_sram_1rw:sv <0x548cc98f>
+			streams:   5, words:  2067
+		worklib.hier16_tree_builder:sv <0x788eabb6>
+			streams:  41, words: 31512
+		worklib.hier16_dirty_directory:sv <0x40ac7ccf>
+			streams:   8, words:  8923
+		worklib.hier16_sram_1r1w:sv <0x14be5ecb>
+			streams:   4, words:  1727
+		worklib.hier16_leaf_spatial_bank:sv <0x3d4a0110>
+			streams:  50, words: 28284
+		worklib.hier16_event_router:sv <0x36125189>
+			streams:  27, words: 105487
+		worklib.hier16_batch_fifo:sv <0x259a296a>
+			streams:  22, words:  9506
+		worklib.hier16_readout_system:sv <0x688f2f9e>
+			streams: 185, words: 71982
+		worklib.tb_hier16:sv <0x51d5acab>
+			streams:  39, words: 41095
+		worklib.hier16_leaf_store:sv <0x0392c44a>
+			streams:  22, words: 23844
+		worklib.hier16_summary_store:sv <0x622f732c>
+			streams:  26, words: 13323
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                  Instances  Unique
+		Modules:                 60      13
+		Registers:             1449     515
+		Scalar wires:           802       -
+		Expanded wires:         368       4
+		Vectored wires:         427       -
+		Always blocks:          196      56
+		Initial blocks:          76      29
+		Cont. assignments:      430     128
+		Pseudo assignments:     439       -
+		Process Clocks:          92       2
+		Simulation timescale:   1ps
+	Writing initial simulation snapshot: worklib.tb_hier16:sv
+Loading snapshot worklib.tb_hier16:sv .................... Done
+xcelium> source <workspace>
+xcelium> run
+=== hier16 (팀원 설계) 실측 — 64x64, DEPTH=3, 레인 16/16 사용 ===
+    워드는 16비트다 (내 코어는 32비트). 비교는 bits/event 로만 한다.
+edge_h32 | ev=16 | w=6 (6.00 b/e) | svc=32 cyc | 주입 1 | 전체 37 | build 18 send 7
+edge_v32 | ev=16 | w=6 (6.00 b/e) | svc=32 cyc | 주입 1 | 전체 37 | build 18 send 7
+edge_d32 | ev=16 | w=6 (6.00 b/e) | svc=32 cyc | 주입 1 | 전체 37 | build 18 send 7
+sparse50 | ev=32 | w=45 (22.50 b/e) | svc=75 cyc | 주입 2 | 전체 81 | build 18 send 46
+blob16 | ev=64 | w=6 (1.50 b/e) | svc=32 cyc | 주입 4 | 전체 40 | build 18 send 7
+
+=== 합계 (5개 자극, 레인 16) ===
+이벤트 144 | 워드 69 (7.67 b/e) | 배출 203 cyc | 주입 9 | 전체 232
+RESULT: ALL PASS
+Simulation complete via $finish(1) at time 3365 NS + 0
+<workspace>     $finish;
+xcelium> exit
+TOOL:	xrun(64)	23.09-s013: Exiting on Aug 27, 2026 at 23:20:26 KST  (total: 00:00:01)
