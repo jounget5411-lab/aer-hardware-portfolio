@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="326" viewBox="0 0 1020 326" role="img" aria-labelledby="t d">
+  <title id="t">두 지도 버퍼의 읽기와 갱신 순서</title>
+  <desc id="d">추적 엔진은 n부터 n+2까지 A를 읽습니다. 작성 엔진은 n의 후보 점을 보관하고 n+1에 B를 갱신합니다. 갱신과 이전 조회가 모두 끝나면 n+3에서 B가 조회용이 됩니다.</desc>
+  <rect width="1020" height="326" fill="#f5f8fc" rx="12"/>
+  <g font-family="Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" fill="#152c42">
+    <text x="30" y="39" font-size="22" font-weight="700">지도 버퍼 교대</text>
+    <text x="988" y="38" text-anchor="end" font-size="16" fill="#475c70">입력 묶음 n의 점이 지도에 반영되는 시점</text>
+    <path d="M30 58H990" stroke="#c6d3df"/>
+    <g font-size="16" fill="#4a5d72" font-weight="600">
+      <text x="30" y="98">입력 묶음</text>
+      <text x="30" y="154">추적 엔진</text>
+      <text x="30" y="226">지도 작성 엔진</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="268" y="98" font-size="19" font-family="monospace" font-weight="bold">n</text>
+      <text x="472" y="98" font-size="19" font-family="monospace" font-weight="bold">n + 1</text>
+      <text x="676" y="98" font-size="19" font-family="monospace" font-weight="bold">n + 2</text>
+      <text x="880" y="98" font-size="19" font-family="monospace" font-weight="bold">n + 3</text>
+    <rect x="170" y="118" width="604" height="55" rx="6" fill="#18436d"/>
+    <rect x="782" y="118" width="196" height="55" rx="6" fill="#00796f"/>
+    <g font-size="18" fill="#fff" font-weight="bold">
+      <text x="472" y="152">지도 A 조회</text>
+      <text x="880" y="152">지도 B 조회</text>
+    </g>
+    <rect x="170" y="189" width="196" height="61" rx="6" fill="#e0eaf4"/>
+    <text x="268" y="226" font-size="17" font-weight="600">후보 점 보관</text>
+    <rect x="374" y="189" width="196" height="61" rx="6" fill="#e0eaf4"/>
+    <text x="472" y="226" font-size="17" font-weight="600">A 복사 · B에 삽입</text>
+    <rect x="578" y="189" width="196" height="61" rx="6" fill="#e0eaf4"/>
+    <text x="676" y="226" font-size="17" font-weight="600">갱신 완료 후 대기</text>
+    <rect x="782" y="189" width="196" height="61" rx="6" fill="#ccece7"/>
+    <text x="880" y="226" font-size="17" font-weight="600">버퍼 역할 교대</text>
+    </g>
+    <path d="M778 73V263" stroke="#128477" stroke-dasharray="4 5" stroke-width="2"/>
+    <circle cx="38" cy="289" r="5" fill="#00796f"/>
+    <text x="54" y="295" font-size="17" fill="#21435a">지도 B의 갱신과 지도 A의 조회가 모두 끝난 뒤에만 두 지도의 역할을 바꿉니다.</text>
+  </g>
+</svg>
